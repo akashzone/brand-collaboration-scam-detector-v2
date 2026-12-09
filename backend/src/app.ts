@@ -1,3 +1,18 @@
-// Express application setup (middleware, routes, error handling).
-// Not implemented yet — will be added incrementally.
-export {};
+
+
+import express, {Request, Response} from "express";
+const app = express();
+
+app.use(express.json());
+
+app.get("/health", (_req: Request, res: Response) => {
+    res.json(
+        {
+            status: "ok",
+            uptime: process.uptime(),
+            timestamp: new Date().toISOString()
+        }
+    );
+})
+
+export default app;

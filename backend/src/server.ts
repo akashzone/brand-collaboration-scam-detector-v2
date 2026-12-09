@@ -1,3 +1,8 @@
-// Server entry point (loads config, connects services, starts HTTP listener).
-// Not implemented yet — will be added incrementally.
-export {};
+import app from "./app";
+
+const PORT = Number(process.env.PORT) || 5000;
+app.listen(PORT,
+    ()=>{
+        console.log(`Server is running on ${PORT}`);
+    }
+)
