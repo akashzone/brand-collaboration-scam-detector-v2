@@ -9,7 +9,7 @@ Brand Collaboration Scam Detector v2 helps creators and influencers judge whethe
 | Area | Technology |
 | --- | --- |
 | Frontend | React, TypeScript, Vite |
-| Backend | Node.js, Express, TypeScript |
+| Backend | Node.js, Express, JavaScript (CommonJS) |
 | Database | MongoDB, Mongoose |
 | Caching | Redis |
 | Background jobs | BullMQ |
@@ -21,7 +21,7 @@ Brand Collaboration Scam Detector v2 helps creators and influencers judge whethe
 | Containerization | Docker, Docker Compose |
 | CI/CD | GitHub Actions |
 
-The whole scam detection engine is written in TypeScript on Node.js.
+The whole scam detection engine is written in JavaScript on Node.js.
 
 ## High-Level Architecture
 

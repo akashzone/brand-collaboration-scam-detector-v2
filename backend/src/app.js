@@ -1,15 +1,13 @@
+const express = require("express");
 
-
-import express, {Request, Response} from "express";
-
-import notFound from "./middleware/notFound.js";
-import errorHandler from "./middleware/errorHandler.js";
+const notFound = require("./middleware/notFound");
+const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 
 app.use(express.json());
 
-app.get("/health", (_req: Request, res: Response) => {
+app.get("/health", (_req, res) => {
     res.json(
         {
             status: "ok",
@@ -24,4 +22,4 @@ app.use(notFound);
 // Handle all errors
 app.use(errorHandler);
 
-export default app;
+module.exports = app;

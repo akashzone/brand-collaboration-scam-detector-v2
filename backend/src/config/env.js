@@ -1,5 +1,4 @@
-
-import { z } from "zod";
+const { z } = require("zod");
 
 const envSchema = z.object({
     NODE_ENV: z.enum(["development", "production", "test"]),
@@ -14,6 +13,6 @@ if (!result.success) {
     process.exit(1);
 }
 
-export const env = result.data;
+const env = result.data;
 
-export type Env = z.infer<typeof envSchema>;
+module.exports = { env };

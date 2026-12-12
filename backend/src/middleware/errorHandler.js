@@ -1,20 +1,7 @@
+const AppError = require("../utils/AppError");
+const { env } = require("../config/env");
 
-import {
-  Request,
-  Response,
-  NextFunction,
-  ErrorRequestHandler,
-} from "express";
-
-import AppError from "../utils/AppError.js";
-import { env } from "../config/env.js";
-
-const errorHandler: ErrorRequestHandler = (
-  err: Error & { type?: string },
-  _req: Request,
-  res: Response,
-  next: NextFunction
-): void => {
+const errorHandler = (err, _req, res, next) => {
   // If the response has already started, let Express's default handler close it
   if (res.headersSent) {
     return next(err);
@@ -58,4 +45,4 @@ const errorHandler: ErrorRequestHandler = (
   });
 };
 
-export default errorHandler;
+module.exports = errorHandler;
