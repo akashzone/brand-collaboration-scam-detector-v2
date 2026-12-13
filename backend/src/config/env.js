@@ -2,7 +2,7 @@ const { z } = require("zod");
 
 const envSchema = z.object({
     NODE_ENV: z.enum(["development", "production", "test"]),
-    PORT: z.coerce.number().int().positive().default(5000)
+    PORT: z.coerce.number().int().positive().max(65535).default(5000)
 });
 
 const result = envSchema.safeParse(process.env);
