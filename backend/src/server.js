@@ -1,6 +1,6 @@
-import app from "./app";
+const app = require("./app");
 
-import { env } from "./config/env";
+const { env } = require("./config/env");
 
 app.listen(env.PORT,
     ()=>{

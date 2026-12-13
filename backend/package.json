@@ -3,12 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "Backend API for Brand Collaboration Scam Detector v2",
-  "main": "dist/server.js",
+  "main": "src/server.js",
   "scripts": {
-    "dev": "tsx watch --env-file=.env src/server.ts",
-    "build": "tsc",
-    "start": "node --env-file-if-exists=.env dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "dev": "node --watch --env-file=.env src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js"
   },
   "license": "UNLICENSED",
   "dependencies": {
@@ -18,11 +16,5 @@
   "engines": {
     "node": ">=22"
   },
-  "type": "commonjs",
-  "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/node": "^22.20.7",
-    "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
-  }
+  "type": "commonjs"
 }
